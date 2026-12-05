@@ -1,10 +1,10 @@
-# .AGENTS — AGENT PIPELINES & VALIDATION
+# .AGENTS — PIPELINES & SCHEMA VALIDATION
 
-## 1. RESPONSIBILITIES
-- Validate `/vault/**/*.md` frontmatter against `/agents/schemas/*.schema.json`.
-- Verify DAG integrity: every node in `requires: []` must exist and belong to a `<=` `#wave/N`.
-- Auto-generate `#status/draft` notes using matrices from `/vault/00_system_core/` exported to `/agents/context/`.
+## 1. SCOPE & RESPONSIBILITIES
+- `/agents/schemas/`: Maintain JSON schemas that mirror `/vault/99_templates/` and `/vault/00_system_core/02_taxonomy_and_markers.md`.
+- `/agents/prompts/`: System prompts for decomposing Hanzi, drafting mnemonic scenes, and auditing graph links.
+- `/agents/context/`: Compiled read-only JSON snapshots of `/vault/00_system_core/` matrices for fast LLM context injection.
+- `/agents/scripts/`: Linters verifying zero dead `[[Wiki-links]]`, valid YAML frontmatter, and acyclic `requires: []` dependencies.
 
-## 2. PROTECTION RULES
-- Never modify or overwrite any file carrying `#status/ready` without explicit user override.
-- Enforce strict separation between 3D physical radical combat (`## Scene`) and 2D English billboard (`## Billboard EN`).
+## 2. SYNC RULE
+Whenever `/vault/99_templates/` or `/vault/00_system_core/02_taxonomy_and_markers.md` is updated, `/agents/schemas/` and `/agents/context/` must be regenerated immediately to prevent schema drift.

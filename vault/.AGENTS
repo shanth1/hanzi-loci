@@ -1,37 +1,22 @@
-# .AGENTS — VAULT SPECIFICATION
+# .AGENTS — VAULT OPERATIONAL PROTOCOL
 
-## 1. OBSIDIAN ENGINE RULES
-- 100% Vanilla Obsidian: use native YAML Properties, `[[Wiki-links]]`, and native `query` blocks. No community plugin dependencies.
-- Atomic Architecture: 1 entity = 1 `.md` file.
-- Graph Links: Every relation between strokes, clans, primitives, phonetics, rooms, chars, and words MUST be a `[[Wiki-link]]` inside YAML properties.
-- Asset Links: Embed visuals from `/vault/90_assets/` using relative paths or `![[filename]]` matching the entity `id`.
+## 1. ENGINE CONSTRAINTS
+- **100% Vanilla Obsidian:** Use native YAML frontmatter (Properties), `[[Wiki-links]]`, and native `query` blocks only. Do not use third-party plugin syntax (e.g., Dataview JS).
+- **Atomic Notes:** 1 entity = 1 `.md` file placed in its corresponding numbered tier directory (`01_strokes/` through `08_grammar/`).
+- **Graph Connectivity:** All entity relationships (strokes, clans, primitives, phonetic nodes, rooms, characters, words) MUST be formatted as `[[Wiki-links]]` inside YAML properties.
 
-## 2. VAULT DIRECTORY HIERARCHY
-- `00_system_core/` — `#tier/system`
-  - `00_index_hub.md` — Spatial meditation master map (12 Clans + Grammar + Idioms).
-  - `01_study_roadmap.md` — Chronological progression tech-tree (`#wave/0..N`).
-  - `02_taxonomy_and_markers.md` — Canonical registry of all tags, YAML keys, and markers.
-  - `03_calligraphy_rules.md` — 7 stroke order algorithms.
-  - `04_physics_and_tones.md` — 4 component layout physics laws + 5 tone elements.
-  - `05_sound_matrix.md` — Master table of 25 initials & 35 finals.
-  - `phonetics/` — Atomic nodes for Pinyin initials (`init_*.md`) & finals (`fin_*.md`).
-- `01_strokes/` — `#tier/stroke`
-- `02_clans/` — `#tier/clan` (12 Macro-Clan Main Halls).
-- `03_primitives/` — `#tier/primitive` (~200 Kangxi base blocks).
-- `04_rooms/` — `#tier/room` (Phonetic family 3D rooms).
-- `05_chars/` — `#tier/char` (Individual Hanzi).
-- `06_words/` — `#tier/word` (Multi-character words).
-- `07_idioms/` — `#tier/idiom` (Chengyu).
-- `08_grammar/` — `#tier/grammar` (Syntax choreography scenes).
-- `90_assets/{icons,strokes_svg,maps_3d,totems,billboards_en}/` — Shared static media.
-- `99_templates/` — Canonical card templates.
+## 2. SINGLE SOURCES OF TRUTH (READ BEFORE GENERATING OR EDITING)
+Do not guess or invent tags, YAML fields, or mnemonic actors. Dynamically load rules from these exact files:
+- **Allowed Tags, Statuses & System Markers:** `/vault/00_system_core/02_taxonomy_and_markers.md`
+- **Card YAML & Markdown Structure:** `/vault/99_templates/` (match the exact template for the target tier)
+- **Calligraphy & Stroke Order Rules:** `/vault/00_system_core/03_calligraphy_rules.md`
+- **Component Physics & Tone Elements:** `/vault/00_system_core/04_physics_and_tones.md`
+- **Pinyin Initials & Finals Matrix:** `/vault/00_system_core/05_sound_matrix.md` and `/vault/00_system_core/phonetics/`
+- **Progression & Dependency Waves:** `/vault/00_system_core/01_study_roadmap.md`
 
-## 3. CANONICAL TAG REGISTRY
-- `#tier/{system|stroke|clan|primitive|room|char|word|idiom|grammar}`
-- `#clan/{human|body|motion|weapon|shelter|utensil|elements|sky|flora|fauna|wealth|abstract}`
-- `#wave/{0|1|2|3|4|5|...}`
-- `#tone/{1|2|3|4|5}`
-- `#layout/{single|lr|tb|enc|car}`
-- `#hsk/{1|2|3|4|5|6|7-9}`
-- `#freq/{top500|top1500|top3000|rare}`
-- `#status/{todo|draft|ready}`
+## 3. MANDATORY AGENT TRANSACTION LOOP
+1. **PRE-FLIGHT:** Read `02_taxonomy_and_markers.md` and the corresponding template in `99_templates/`.
+2. **DEPENDENCY CHECK:** Verify that every entity referenced in `requires: []` exists in `/vault/`.
+3. **LAYER SEPARATION:** Keep 3D physical radical scenes strictly free of non-Chinese objects. Place English lexical/phonetic hooks strictly inside the dedicated English section/fields.
+4. **PROTECTION LOCK:** Never overwrite or alter any note containing `#status/ready` unless the user explicitly commands an override for that specific file ID.
+5. **ASSET CHECK:** Only embed files from `/vault/90_assets/` if the exact file exists on disk.

@@ -1,20 +1,17 @@
-# .AGENTS — ROOT MANIFEST
+# .AGENTS — ROOT ROUTER & INVARIANTS
 
-## 1. SYSTEM ARCHITECTURE
-Deterministic graph-based mnemonic engine for Chinese (`RU -> EN -> CN` triangulation).
-Core mechanics: Directed Acyclic Graph (`requires` + `#wave/N`) + Method of Loci (3D spatial maps) + Phonetic Family Rooms + 4 Laws of Component Physics + 2D/3D Layer Separation.
+## 1. PROJECT PURPOSE
+Structured mnemonic database and software monorepo for learning Chinese through English (`RU -> EN -> CN`).
 
-## 2. HARD CONSTRAINTS FOR ALL AGENTS
-- **NO SLOP:** Zero pleasantries, zero essays, zero filler text. Output telegraphic, high-signal data only.
-- **SCHEMA LOCK:** Never invent arbitrary YAML keys, tags, or directories. Strictly conform to `/vault/00_system_core/02_taxonomy_and_markers.md` and `/agents/schemas/`.
-- **DATA vs VIEW SEPARATION:** Folder names, file IDs, and tags use canonical domain terms only. Never hardcode mnemonic associations (seasons, pop-culture names) into IDs or tags.
-- **LANGUAGE PROTOCOL:** System docs, locus descriptions, and 3D physical choreography = `RU`. Primary semantic keywords, definitions, 2D billboard anchors, and usage examples = `EN`.
-- **SHARED ASSETS:** All visual assets inside `/vault/90_assets/` must use deterministic file naming matching entity IDs (`{id}.svg`, `{id}.webp`) for direct consumption by `/backend/` and `/frontend/`.
-- **PATH SYNC MANDATE:** Whenever any file, folder, or schema path changes, immediately update `/.AGENTS`, sub-directory `.AGENTS`, `README.md`, and `README.ru.md`.
+## 2. GLOBAL INVARIANTS (MANDATORY FOR ALL AGENTS)
+1. **SINGLE SOURCE OF TRUTH (SSOT):** Never hardcode or duplicate mutable lists (tags, YAML keys, character mappings) across multiple files. Always read the designated SSOT file before executing a task.
+2. **ZERO DEAD LINKS:** Never generate Markdown links (`[...](...)`), Wiki-links (`[[...]]`), or image embeds (`![...](...)`) pointing to files or assets that do not physically exist on disk unless you are creating that target file in the same transaction.
+3. **ZERO SLOP:** No conversational filler, no philosophical introductions, no redundant explanations. Output high-density, structured data only.
+4. **ISOLATION OF CONCERNS:** Only modify files within your assigned directory scope. If a task requires changing a file path or directory structure, immediately update the Routing Table in `/.AGENTS`, sub-directory `.AGENTS`, `README.md`, and `README.ru.md`.
+5. **LANGUAGE SPLIT:** System mechanics, spatial descriptions, and 3D radical interactions = `RU`. Target semantic keywords, nuances, English lexical hooks, and usage examples = `EN`.
 
-## 3. MONOREPO ROUTING MAP
-- `/docs/{ru,en}/` — Engineering specs & architecture docs.
-- `/vault/` — Vanilla Obsidian source-of-truth knowledge base. Read `/vault/.AGENTS` before touching notes.
-- `/agents/` — LLM prompts, JSON schemas, DAG linters. Read `/agents/.AGENTS`.
-- `/backend/` — Vault-to-DB parser, static asset server (`/vault/90_assets/`), DAG unlock engine. Read `/backend/.AGENTS`.
-- `/frontend/` — Interactive palace UI & active recall client. Read `/frontend/.AGENTS`.
+## 3. MONOREPO ROUTING TABLE & SCOPE ISOLATION
+- `/vault/` — Obsidian knowledge base (Source of Truth for all linguistic & mnemonic content). **Mandatory:** Read `/vault/.AGENTS` before reading or writing any file in `/vault/`.
+- `/agents/` — Agent prompts, JSON validation schemas, and automation scripts. **Mandatory:** Read `/agents/.AGENTS` before modifying pipelines.
+- `/docs/` — Human-facing engineering documentation (`/docs/ru/`, `/docs/en/`) and doc diagrams (`/docs/assets/`).
+- `/backend/` & `/frontend/` — Inactive application skeletons. Do not touch unless explicitly instructed.
