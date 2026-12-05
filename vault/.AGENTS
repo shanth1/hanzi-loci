@@ -1,22 +1,36 @@
 # .AGENTS — VAULT OPERATIONAL PROTOCOL
 
 ## 1. ENGINE CONSTRAINTS
-- **100% Vanilla Obsidian:** Use native YAML frontmatter (Properties), `[[Wiki-links]]`, and native `query` blocks only. Do not use third-party plugin syntax (e.g., Dataview JS).
-- **Atomic Notes:** 1 entity = 1 `.md` file placed in its corresponding numbered tier directory (`01_strokes/` through `08_grammar/`).
-- **Graph Connectivity:** All entity relationships (strokes, clans, primitives, phonetic nodes, rooms, characters, words) MUST be formatted as `[[Wiki-links]]` inside YAML properties.
+- **100% Vanilla Obsidian:** Use native YAML frontmatter (Properties), `[[Wiki-links]]`, and native `query` blocks only.
+- **Atomic Notes:** 1 entity = 1 `.md` file.
+- **Graph Connectivity:** All entity relationships MUST be formatted as `[[Wiki-links]]` inside YAML properties.
 
-## 2. SINGLE SOURCES OF TRUTH (READ BEFORE GENERATING OR EDITING)
-Do not guess or invent tags, YAML fields, or mnemonic actors. Dynamically load rules from these exact files:
+## 2. FILE NAMING & TEMPLATE MAPPING (1-TO-1 CONTRACT)
+Every note created in `/vault/` MUST use its exact tier template from `/vault/99_templates/` and obey this file naming convention:
+
+| Target Directory | Template File | Deterministic File Naming Rule | Example Filename |
+| :--- | :--- | :--- | :--- |
+| `00_system_core/phonetics/` | `tpl_phonetic.md` | `phon_{init|fin}_{pinyin}.md` | `phon_init_q.md`, `phon_fin_ing.md` |
+| `01_strokes/` | `tpl_stroke.md` | `stroke_{pinyin}_{symbol}.md` | `stroke_heng_一.md` |
+| `02_clans/` | `tpl_clan.md` | `clan_{canonical_name}.md` | `clan_weapon.md` |
+| `03_primitives/` | `tpl_primitive.md` | `prim_{hanzi}.md` | `prim_水.md`, `prim_刀.md` |
+| `04_rooms/` | `tpl_room.md` | `room_{root_hanzi}_{pinyin}.md` | `room_青_qing.md` |
+| `05_chars/` | `tpl_char.md` | `{hanzi}.md` | `清.md`, `分.md` |
+| `06_words/` | `tpl_word.md` | `{hanzi_word}.md` | `电脑.md` |
+| `07_idioms/` | `tpl_idiom.md` | `{hanzi_idiom}.md` | `画蛇添足.md` |
+| `08_grammar/` | `tpl_grammar.md` | `gram_{slug}.md` | `gram_bi_comparison.md` |
+
+## 3. SINGLE SOURCES OF TRUTH (LOAD BEFORE EXECUTING)
 - **Allowed Tags, Statuses & System Markers:** `/vault/00_system_core/02_taxonomy_and_markers.md`
-- **Card YAML & Markdown Structure:** `/vault/99_templates/` (match the exact template for the target tier)
+- **Card YAML & Markdown Schemas:** `/vault/99_templates/tpl_*.md`
 - **Calligraphy & Stroke Order Rules:** `/vault/00_system_core/03_calligraphy_rules.md`
 - **Component Physics & Tone Elements:** `/vault/00_system_core/04_physics_and_tones.md`
-- **Pinyin Initials & Finals Matrix:** `/vault/00_system_core/05_sound_matrix.md` and `/vault/00_system_core/phonetics/`
+- **Pinyin Initials & Finals Matrix:** `/vault/00_system_core/05_sound_matrix.md`
 - **Progression & Dependency Waves:** `/vault/00_system_core/01_study_roadmap.md`
 
-## 3. MANDATORY AGENT TRANSACTION LOOP
-1. **PRE-FLIGHT:** Read `02_taxonomy_and_markers.md` and the corresponding template in `99_templates/`.
-2. **DEPENDENCY CHECK:** Verify that every entity referenced in `requires: []` exists in `/vault/`.
-3. **LAYER SEPARATION:** Keep 3D physical radical scenes strictly free of non-Chinese objects. Place English lexical/phonetic hooks strictly inside the dedicated English section/fields.
-4. **PROTECTION LOCK:** Never overwrite or alter any note containing `#status/ready` unless the user explicitly commands an override for that specific file ID.
-5. **ASSET CHECK:** Only embed files from `/vault/90_assets/` if the exact file exists on disk.
+## 4. MANDATORY AGENT TRANSACTION LOOP
+1. **PRE-FLIGHT:** Read `02_taxonomy_and_markers.md` and the target `tpl_*.md`.
+2. **DEPENDENCY CHECK:** Verify that every node in `requires: []` exists on disk.
+3. **LAYER SEPARATION:** Keep 3D physical radical scenes (`## 1.`) strictly free of non-Chinese objects. Keep English lexical hooks strictly inside `## 2. English Anchor`.
+4. **PROTECTION LOCK:** Never overwrite any note carrying `#status/ready` without explicit user override.
+5. **ZERO DEAD LINKS:** Only embed assets from `/vault/90_assets/` if the file exists on disk.
