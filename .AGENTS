@@ -1,0 +1,20 @@
+# .AGENTS — ROOT MANIFEST
+
+## 1. SYSTEM ARCHITECTURE
+Deterministic graph-based mnemonic engine for Chinese (`RU -> EN -> CN` triangulation).
+Core mechanics: Directed Acyclic Graph (`requires` + `#wave/N`) + Method of Loci (3D spatial maps) + Phonetic Family Rooms + 4 Laws of Component Physics + 2D/3D Layer Separation.
+
+## 2. HARD CONSTRAINTS FOR ALL AGENTS
+- **NO SLOP:** Zero pleasantries, zero essays, zero filler text. Output telegraphic, high-signal data only.
+- **SCHEMA LOCK:** Never invent arbitrary YAML keys, tags, or directories. Strictly conform to `/vault/00_system_core/02_taxonomy_and_markers.md` and `/agents/schemas/`.
+- **DATA vs VIEW SEPARATION:** Folder names, file IDs, and tags use canonical domain terms only. Never hardcode mnemonic associations (seasons, pop-culture names) into IDs or tags.
+- **LANGUAGE PROTOCOL:** System docs, locus descriptions, and 3D physical choreography = `RU`. Primary semantic keywords, definitions, 2D billboard anchors, and usage examples = `EN`.
+- **SHARED ASSETS:** All visual assets inside `/vault/90_assets/` must use deterministic file naming matching entity IDs (`{id}.svg`, `{id}.webp`) for direct consumption by `/backend/` and `/frontend/`.
+- **PATH SYNC MANDATE:** Whenever any file, folder, or schema path changes, immediately update `/.AGENTS`, sub-directory `.AGENTS`, `README.md`, and `README.ru.md`.
+
+## 3. MONOREPO ROUTING MAP
+- `/docs/{ru,en}/` — Engineering specs & architecture docs.
+- `/vault/` — Vanilla Obsidian source-of-truth knowledge base. Read `/vault/.AGENTS` before touching notes.
+- `/agents/` — LLM prompts, JSON schemas, DAG linters. Read `/agents/.AGENTS`.
+- `/backend/` — Vault-to-DB parser, static asset server (`/vault/90_assets/`), DAG unlock engine. Read `/backend/.AGENTS`.
+- `/frontend/` — Interactive palace UI & active recall client. Read `/frontend/.AGENTS`.

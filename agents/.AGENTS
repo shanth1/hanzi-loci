@@ -1,0 +1,10 @@
+# .AGENTS — AGENT PIPELINES & VALIDATION
+
+## 1. RESPONSIBILITIES
+- Validate `/vault/**/*.md` frontmatter against `/agents/schemas/*.schema.json`.
+- Verify DAG integrity: every node in `requires: []` must exist and belong to a `<=` `#wave/N`.
+- Auto-generate `#status/draft` notes using matrices from `/vault/00_system_core/` exported to `/agents/context/`.
+
+## 2. PROTECTION RULES
+- Never modify or overwrite any file carrying `#status/ready` without explicit user override.
+- Enforce strict separation between 3D physical radical combat (`## Scene`) and 2D English billboard (`## Billboard EN`).
